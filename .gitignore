@@ -1,0 +1,11 @@
+# Node modules
+node_modules
+
+# Environment variables
+.env
+
+# Compiled JS files
+dist
+
+# Prisma generated client
+/generated/prisma

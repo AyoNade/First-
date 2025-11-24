@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Todo model
+model todos {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  createAt    DateTime @default(now())
+  updateAt    DateTime @updatedAt
+  done        Boolean  @default(false)
+
+  categories categories[] @relation("TodoCategories")
+
+  @@map("todos")
+}
+
+// Category model
+model categories {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  todos todos[] @relation("TodoCategories")
+
+  @@map("categories")
+}
